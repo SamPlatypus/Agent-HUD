@@ -67,7 +67,7 @@ svg { display: block; fill: none; stroke: currentColor; stroke-linecap: round; s
   display: grid;
   grid-template: "name kill" 54px "tabs tabs" 1fr / 1fr auto;
   align-items: center;
-  background: rgb(10 10 10 / .7);
+  background: rgb(10 10 10 / .82);         /* still reads if a phone skips the blur to save power */
   -webkit-backdrop-filter: blur(14px) saturate(1.6);
   backdrop-filter: blur(14px) saturate(1.6);
 }
@@ -374,9 +374,7 @@ h3 { font-size: 12.5px; font-weight: 500; font-stretch: 84%; }
   padding: 6px 6px 6px 16px;
   overflow: hidden;
   border-radius: 16px;
-  background: rgb(30 30 30 / .78);
-  -webkit-backdrop-filter: blur(18px) saturate(1.5);
-  backdrop-filter: blur(18px) saturate(1.5);
+  background: linear-gradient(#2c2c2c, #202020);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), inset 0 0 0 1px rgb(255 255 255 / .09), 0 18px 40px #000;
   animation: rise .28s cubic-bezier(.2, .8, .3, 1);
 }
@@ -393,11 +391,11 @@ h3 { font-size: 12.5px; font-weight: 500; font-stretch: 84%; }
 @media (min-width: 680px) {
   :root { --top: calc(62px + env(safe-area-inset-top, 0px)); }
   .deck { grid-auto-columns: 50%; }
-  .top { grid-template: "name tabs kill" 1fr / auto 1fr auto; column-gap: 28px; padding-bottom: 6px; padding-inline: 19px; }
+  .top { grid-template: "name tabs kill" 1fr / auto 1fr auto; column-gap: 16px; padding-bottom: 6px; padding-inline: 19px; }
   .top h1 { margin-top: 10px; }
   .spend { margin-bottom: 9px; }
   .tabs { align-self: center; justify-self: end; grid-auto-columns: auto; margin: 0; }
-  .tabs a { padding-inline: 12px; }
+  .tabs a { padding-inline: clamp(8px, 1.6vw, 14px); white-space: nowrap; }
   .tap { left: 27px; }
   .node:has(.hero) .beat { left: 122px; translate: 0 -50%; }
 }
@@ -432,6 +430,6 @@ h3 { font-size: 12.5px; font-weight: 500; font-stretch: 84%; }
   .route { visibility: hidden; }           /* a live wire stays lit; nothing travels along it */
 }
 @media (prefers-reduced-transparency: reduce) {
-  .top, .strip { background: #141414; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .top { background: #141414; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .panel { background: var(--card); }
 }
